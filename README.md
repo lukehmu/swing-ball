@@ -2,6 +2,8 @@
 
 A top-down dungeon jailbreak. You are chained to a heavy iron ball, so swing it at the guards.
 
+![Swinging the ball while the angry chef pelts eggs in every direction](docs/screenshot.png)
+
 Made with [Godot](https://godotengine.org) 4.8.
 
 ## Run it
@@ -31,10 +33,29 @@ Also R to restart, F for softer effects, M to mute and F11 for fullscreen. On a 
 - Pillars, crates, barrels, pots, stools and buckets all break. Red barrels explode, and spilt water is slippery.
 - A boss arrives after every third wave. Beat it to reach a new room.
 
+The bosses take turns, and come back tougher:
+
+1. **Rival prisoner:** hurls and whirls a spiked ball. Hit him while he drags it back.
+2. **Angry chef:** throws eggs, which leave slippery yolk, and swings a frying pan.
+3. **The governor:** lobs bombs, fires a blunderbuss and whistles for guards.
+
+Red on the floor shows where an attack is about to land.
+
+## Build it
+
+Install the Godot 4.8 export templates (Editor > Manage Export Templates), then:
+
+```
+mkdir build
+godot --headless --path . --export-release "Windows" build/swing_ball.exe
+```
+
+There is an "Android" preset too. It needs an Android SDK, Java 17 and a signing key.
+
 ## Translating
 
 All text is in `locale`. Copy `messages.pot` to a new `.po` file, translate it, and add it under Project Settings > Localization.
 
-## Fonts
+## Licence
 
-Lilita One and Cabin Sketch, both under the SIL Open Font License. Their licences are in `ui/fonts`.
+[MIT](LICENSE), except for the fonts. Lilita One and Cabin Sketch are under the SIL Open Font License, included in `ui/fonts`.
