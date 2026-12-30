@@ -99,13 +99,15 @@ func _draw() -> void:
 		axis = _squash_angle
 		stretch = Vector2(1.0 - 0.25 * _squash, 1.0 + 0.15 * _squash)
 	# One side always faces the chain, so the ball visibly turns as it swings.
-	var tint := Color(1.35, 1.35, 1.35).lerp(Color(2.6, 1.3, 0.7), heat * 0.8)
+	var tint := Color(1.35, 1.35, 1.35).lerp(Color(1.7, 1.35, 1.05), heat)
 	Stamp.draw(self, TEXTURE, DRAW_SIZE, chain_angle - global_rotation, tint, axis - global_rotation, stretch)
 	draw_set_transform(Vector2.ZERO, axis - global_rotation, stretch)
 	# The eye that the chain hooks on to.
 	var eye := Vector2.from_angle(chain_angle - axis) * (RADIUS - 2.0)
 	draw_circle(eye, 8.0, Color("1a1a24"))
 	draw_circle(eye, 5.0, Color("a9afc0"))
+	if heat > 0.0:
+		draw_arc(Vector2.ZERO, RADIUS + 1.0, 0.0, TAU, 48, Color(1.0, 0.45, 0.1, heat), 7.0, true)
 	if armed:
 		draw_arc(Vector2.ZERO, RADIUS + 1.0, 0.0, TAU, 48, Color("ffd166"), 4.0, true)
 

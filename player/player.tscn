@@ -15,5 +15,9 @@ script = ExtResource("1")
 shape = SubResource("shape")
 
 [node name="Camera" type="Camera2D" parent="."]
+limit_left = -1060
+limit_top = -760
+limit_right = 1060
+limit_bottom = 760
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0

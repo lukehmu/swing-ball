@@ -17,6 +17,8 @@ var title_key := ""
 var max_health := 1.0
 var texture: Texture2D
 var draw_scale := 2.6
+## Lifts dark art off the dark floor.
+var body_tint := Color.WHITE
 var _state := &"chase"
 ## Seconds spent in the current state.
 var _time := 0.0
@@ -44,6 +46,9 @@ func get_texture() -> Texture2D:
 
 
 func _physics_process(delta: float) -> void:
+	# Freed at the end of the frame, so there can be one more tick after dying.
+	if health <= 0.0:
+		return
 	_hit_gap = maxf(_hit_gap - delta, 0.0)
 	_flash = maxf(_flash - delta, 0.0)
 	_appear = maxf(_appear - delta, 0.0)
@@ -109,7 +114,7 @@ func _draw() -> void:
 	_draw_warning()
 	var size := radius * (1.0 - _appear / APPEAR_TIME)
 	draw_circle(Vector2(7, 10), size * 1.1, Color(0, 0, 0, 0.3))
-	var tint := Color.WHITE
+	var tint := body_tint
 	if _flash > 0.0:
 		tint = Color(1.5, 1.5, 1.5) if Juice.reduce_flash else Color(3, 3, 3)
 	Stamp.draw(self, texture, size * draw_scale, _facing, tint, last_impact.angle(),

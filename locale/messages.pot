@@ -110,3 +110,31 @@ msgstr ""
 #. Like START_SPIN, but for a controller.
 msgid "START_SPIN_PAD"
 msgstr ""
+
+#. Shown large when a boss falls. {name} is one of the boss names.
+msgid "BOSS_BEATEN"
+msgstr ""
+
+#. Button on the web version's start screen.
+msgid "WEB_FULLSCREEN"
+msgstr ""
+
+#. Button on the web version's start screen: add the game to the home screen or desktop.
+msgid "WEB_INSTALL"
+msgstr ""
+
+#. Shown instead of WEB_INSTALL on iPhones and iPads. Use Apple's own wording.
+msgid "WEB_INSTALL_APPLE"
+msgstr ""
+
+#. Shown on the web when a phone is held upright.
+msgid "WEB_TURN"
+msgstr ""
+
+#. Link on the web version's start screen, to the Windows and Android versions.
+msgid "WEB_DOWNLOADS"
+msgstr ""
+
+#. Link on the web version's start screen, to the project on GitHub.
+msgid "WEB_SOURCE"
+msgstr ""

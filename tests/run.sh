@@ -24,12 +24,12 @@ wait
 
 failed=0
 for name in "${names[@]}"; do
-	if [ "$(cat "$logs/$name.code")" = 0 ] && ! grep -q "SCRIPT ERROR\|Parse Error" "$logs/$name"; then
+	if [ "$(cat "$logs/$name.code")" = 0 ] && ! grep -q "ERROR:\|Parse Error" "$logs/$name"; then
 		echo "PASS  $name ($(grep -c '^ok' "$logs/$name") checks)"
 	else
 		failed=1
 		echo "FAIL  $name"
-		grep -A4 "^FAIL\|SCRIPT ERROR\|Parse Error" "$logs/$name" | sed 's/^/      /'
+		grep -A4 "^FAIL\|ERROR:\|Parse Error" "$logs/$name" | sed 's/^/      /'
 	fi
 done
 exit $failed

@@ -21,9 +21,7 @@ func _ready() -> void:
 	_bind_button(&"ui_accept", JOY_BUTTON_A)
 	_bind_button(&"ui_cancel", JOY_BUTTON_B)
 	_resume.pressed.connect(close)
-	_restart.pressed.connect(func() -> void:
-		close()
-		restart_pressed.emit())
+	_restart.pressed.connect(_on_restart)
 	_effects.pressed.connect(func() -> void:
 		Juice.toggle_soft_effects()
 		_refresh())
@@ -34,8 +32,16 @@ func _ready() -> void:
 	_quit.pressed.connect(func() -> void: get_tree().quit())
 
 
+func _on_restart() -> void:
+	close()
+	restart_pressed.emit()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and _can_resume and (event.is_action_pressed("menu") or event.is_action_pressed("ui_cancel")):
+	if visible and event.is_action_pressed("restart"):
+		get_viewport().set_input_as_handled()
+		_on_restart()
+	elif visible and _can_resume and (event.is_action_pressed("menu") or event.is_action_pressed("ui_cancel")):
 		close()
 		get_viewport().set_input_as_handled()
 
@@ -53,6 +59,12 @@ func open_game_over(wave: int, score: int) -> void:
 	_result.text = tr("GAME_OVER_RESULT").format({wave = wave, score = score})
 	_restart.text = tr("MENU_RETRY")
 	_open()
+
+
+## For thumbs.
+func use_large_buttons() -> void:
+	for button: Button in [_resume, _restart, _effects, _sound, _screen, _quit]:
+		button.custom_minimum_size.y = 76.0
 
 
 func close() -> void:
@@ -78,7 +90,9 @@ func _open() -> void:
 	# Keep the game over screen short. The settings are in the pause menu.
 	_effects.visible = _can_resume
 	_sound.visible = _can_resume
-	_screen.visible = _can_resume and not OS.has_feature("mobile")
+	_screen.visible = _can_resume and not TouchControls.is_phone()
+	# A web page cannot close itself.
+	_quit.visible = not OS.has_feature("web")
 	_refresh()
 	show()
 	(_resume if _can_resume else _restart).grab_focus()

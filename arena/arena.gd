@@ -92,11 +92,17 @@ func spill(at: Vector2, direction: Vector2) -> void:
 	for i in 6:
 		var offset := Vector2.from_angle(i * TAU / 6.0 + randf_range(-0.3, 0.3)) * randf_range(0.35, 0.6)
 		blobs.append(Vector3(offset.x, offset.y, randf_range(0.36, 0.44)))
-	_add_puddle({at = at + direction * 25.0, blobs = blobs, radius = WATER_RADIUS, age = 0.0})
+	_add_puddle({at = _inside(at + direction * 25.0, WATER_RADIUS), blobs = blobs, radius = WATER_RADIUS, age = 0.0})
+
+
+## The nearest point that keeps something this wide off the walls.
+func _inside(at: Vector2, margin: float) -> Vector2:
+	var limit := SIZE / 2.0 - Vector2.ONE * margin
+	return at.clamp(-limit, limit)
 
 
 func splat_egg(at: Vector2) -> void:
-	_add_puddle({at = at, blobs = [], radius = YOLK_RADIUS, turn = randf() * TAU, age = 0.0})
+	_add_puddle({at = _inside(at, YOLK_RADIUS), blobs = [], radius = YOLK_RADIUS, turn = randf() * TAU, age = 0.0})
 
 
 func _add_puddle(puddle: Dictionary) -> void:
@@ -314,10 +320,11 @@ func _on_obstacle_broke(obstacle: Obstacle) -> void:
 	_obstacles.erase(obstacle)
 	# What is left on the floor does not block anything.
 	if obstacle.kind == Obstacle.Kind.BARREL:
-		_splats.append({blobs = [
-			Vector3(obstacle.position.x, obstacle.position.y, 75.0),
-			Vector3(obstacle.position.x, obstacle.position.y, 50.0),
-		], color = Color(0.02, 0.02, 0.04, 0.4)})
+		var blobs: Array[Vector3] = []
+		for i in 11:
+			var spot := obstacle.position + Vector2.from_angle(i * TAU / 11.0) * randf_range(15.0, 58.0)
+			blobs.append(Vector3(spot.x, spot.y, randf_range(18.0, 40.0)))
+		_splats.append({blobs = blobs, color = Color(0.02, 0.02, 0.04, 0.16)})
 	else:
 		var texture := RUBBLE if obstacle.kind == Obstacle.Kind.PILLAR else PLANKS
 		_rubble.append({at = obstacle.position, turn = randf() * TAU, texture = texture, size = obstacle.radius * 3.0})

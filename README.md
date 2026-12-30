@@ -2,6 +2,8 @@
 
 A top-down dungeon jailbreak. You are chained to a heavy iron ball, so swing it at the guards.
 
+**[Play it in your browser](https://lukehmu.github.io/swing-ball/)**, or [download it for Windows or Android](https://github.com/lukehmu/swing-ball/releases).
+
 ![Swinging the ball while the angry chef pelts eggs in every direction](docs/screenshot.png)
 
 Made with [Godot](https://godotengine.org) 4.8.
@@ -51,6 +53,8 @@ godot --headless --path . --export-release "Windows" build/swing_ball.exe
 ```
 
 There is an "Android" preset too. It needs an Android SDK, Java 17 and a signing key.
+
+For the web version, run `web/build.sh`, which writes to `build/web`. `web/build.sh --publish` also puts it on GitHub Pages.
 
 ## Test it
 

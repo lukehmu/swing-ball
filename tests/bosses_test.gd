@@ -39,13 +39,23 @@ func _fight(i: int) -> void:
 	await wait(0.4)
 	player.health = player.max_health
 	var room: int = main.room
+	main._throw_bomb(Vector2(400, 0), Vector2.ZERO, 3.0)
+	if boss is Governor:
+		# About to call guards, which he must not do once beaten.
+		boss._enter(&"whistle")
+		boss._time = 99.0
+	await physics_frame
 	boss._hit_gap = 0.0
 	boss.take_hit(9999.0, Vector2(300, 0))
+	await wait(0.1)
+	check("its bombs and eggs go with it", main._projectiles.get_child_count() == 0)
 	var moved := await wait_until(func() -> bool:
 		player.health = player.max_health
 		return main.room == room + 1, 5.0)
 	check("beating it opens a new room", moved)
 	check("and the next wave", main.wave == (i + 1) * main.WAVES_PER_ROOM + 1, main.wave)
+	await wait_until(func() -> bool: return main._enemies.get_child_count() > 0)
+	check("every guard is counted", main._alive == main._enemies.get_child_count(), main._alive)
 
 
 func _check_shield() -> void:

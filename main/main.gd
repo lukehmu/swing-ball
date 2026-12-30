@@ -18,6 +18,11 @@ const TOUCH_ZOOM := 1.25
 ## Waves fought in each room before its boss arrives.
 const WAVES_PER_ROOM := 3
 const FADE_TIME := 0.3
+## Ordinary hits stop the action at most this often, or crowds turn into treacle.
+const HIT_STOP_GAP_MSEC := 500
+## How long, in real seconds, and how far the action slows when a boss falls.
+const FINISH_TIME := 0.6
+const FINISH_SPEED := 0.3
 
 ## Set after the first game, so that restarting goes straight back into the action.
 static var skip_title := false
@@ -48,6 +53,10 @@ var _boss: Boss
 var _boss_beaten := false
 var _alive := 0
 var _freeze_until_msec := 0
+var _slow_until_msec := 0
+var _next_hit_stop_msec := 0
+## Bombs and eggs in the air, so that they can be cleared along with their boss.
+var _projectiles := Node2D.new()
 
 @onready var _player: Player = $Player
 @onready var _ball: Ball = $Ball
@@ -69,6 +78,7 @@ var _freeze_until_msec := 0
 
 
 func _ready() -> void:
+	add_child(_projectiles)
 	_player.hurt.connect(_on_player_hurt)
 	_player.died.connect(_on_player_died)
 	_player.shocked.connect(func() -> void:
@@ -78,7 +88,7 @@ func _ready() -> void:
 	_player.launch_armed.connect(func() -> void: _sfx.play(&"tick", -14.0))
 	_player.spin_recovered.connect(func() -> void: _sfx.play(&"tick", -10.0, 1.5))
 	_player.chain_snapped_taut.connect(func(jerk: float) -> void:
-		_sfx.play(&"clink", lerpf(-22.0, -12.0, clampf(jerk / 800.0, 0.0, 1.0))))
+		_sfx.play(&"clink", lerpf(-15.0, -5.0, clampf(jerk / 800.0, 0.0, 1.0)), randf_range(0.9, 1.1)))
 	_touch.activated.connect(_on_touch_activated)
 	_touch.menu_pressed.connect(_pause)
 	_menu.restart_pressed.connect(_restart)
@@ -97,13 +107,18 @@ func _ready() -> void:
 		_begin()
 	else:
 		_stats.hide()
+		WebPage.offer()
 		# Clear of the chalk, but there to be smashed.
 		_arena.scatter_clutter(700.0)
 
 
 func _process(_delta: float) -> void:
 	# The only place that sets time_scale during play. Overlapping hits extend one freeze.
-	Engine.time_scale = 0.05 if Time.get_ticks_msec() < _freeze_until_msec else 1.0
+	var now := Time.get_ticks_msec()
+	if now < _freeze_until_msec:
+		Engine.time_scale = 0.05
+	else:
+		Engine.time_scale = FINISH_SPEED if now < _slow_until_msec else 1.0
 
 
 func _exit_tree() -> void:
@@ -145,6 +160,7 @@ func _pause() -> void:
 	if _player.health <= 0 or _menu.visible:
 		return
 	_freeze_until_msec = 0
+	_slow_until_msec = 0
 	Engine.time_scale = 1.0
 	_menu.open_pause()
 
@@ -158,13 +174,19 @@ func _restart() -> void:
 ## Phones have small screens and no keys, so zoom in and drop the key list.
 func _on_touch_activated() -> void:
 	_help.hide()
-	_player.zoom_camera(TOUCH_ZOOM)
+	_menu.use_large_buttons()
 	if is_instance_valid(_start):
+		# The start screen needs the full view. Zoom in once the alarm rings.
 		_start.spin_hint = "START_SPIN_TOUCH"
+	else:
+		_player.zoom_camera(TOUCH_ZOOM)
 
 
 func _on_alarm_rung() -> void:
 	skip_title = true
+	WebPage.stop_offering()
+	if _touch.active:
+		_player.zoom_camera(TOUCH_ZOOM)
 	_freeze(0.1)
 	_player.shake(0.8)
 	_fx.ring(StartScreen.BELL_POSITION, Color("ff5c5c"), AlarmBell.RADIUS, 420.0, 0.7)
@@ -185,6 +207,8 @@ func _next_wave() -> void:
 	var is_new_room := wave > 1 and (wave - 1) % WAVES_PER_ROOM == 0 and not fixed_room
 	if is_new_room:
 		await _change_room()
+		if _player.health <= 0:
+			return
 	_update_stats()
 	var key := "ROOM_START" if is_new_room else "WAVE_START"
 	_message.text = tr(key).format({wave = wave, room = room})
@@ -260,7 +284,7 @@ func _throw_egg(from: Vector2, direction: Vector2) -> void:
 		_arena.splat_egg(at)
 		_fx.burst(at, Vector2.UP, 160.0, Color("ffd34d"), 6, 180.0)
 		_sfx.play_impact(&"thud", -16.0, 1.9))
-	add_child(egg)
+	_projectiles.add_child(egg)
 
 
 func _throw_bomb(from: Vector2, to: Vector2, delay: float) -> void:
@@ -271,7 +295,7 @@ func _throw_bomb(from: Vector2, to: Vector2, delay: float) -> void:
 	bomb.reach = Governor.BOMB_REACH
 	bomb.position = to.clamp(-limit, limit)
 	bomb.landed.connect(_explode)
-	add_child(bomb)
+	_projectiles.add_child(bomb)
 
 
 ## The guards lose heart and give up along with their boss.
@@ -284,8 +308,16 @@ func _on_boss_killed(boss: Boss) -> void:
 	_boss = null
 	_boss_beaten = true
 	var at := boss.global_position
+	for projectile in _projectiles.get_children():
+		projectile.queue_free()
+	if _player.health > 0:
+		_message.text = tr("BOSS_BEATEN").format({name = tr(boss.title_key)})
+		_pop(_message, 1.8, 0.4)
 	_player.shake(1.0)
 	_freeze(MAX_FREEZE)
+	_slow_until_msec = _freeze_until_msec + int(FINISH_TIME * 1000.0)
+	_fx.flash(at, 260.0)
+	_finish_bursts(at, boss.color, boss.radius)
 	_fx.ring(at, boss.color, boss.radius, 320.0, 0.6)
 	_fx.ring(at, Color("ffd166"), boss.radius, 220.0, 0.45)
 	_fx.burst(at, Vector2.UP, 700.0, boss.color, 60, 180.0)
@@ -295,15 +327,32 @@ func _on_boss_killed(boss: Boss) -> void:
 	_clear_guards.call_deferred()
 
 
+## A few more bangs as a boss goes down.
+func _finish_bursts(at: Vector2, color: Color, spread: float) -> void:
+	for i in 3:
+		await get_tree().create_timer(0.16, false, false, true).timeout
+		var spot := at + Vector2.from_angle(randf() * TAU) * spread
+		_fx.burst(spot, Vector2.UP, 600.0, color if i % 2 else Color("ffd166"), 26, 180.0)
+		_fx.ring(spot, Color("ffd166"), 10.0, 130.0, 0.35)
+		_player.shake(0.6)
+		_sfx.play(&"boom", -9.0, 1.2 + 0.15 * i)
+
+
 ## Fades out, then brings the player into the middle of a new room.
 func _change_room() -> void:
 	# Let the last kill sink in first.
-	await get_tree().create_timer(0.7, false).timeout
+	await get_tree().create_timer(1.5, false).timeout
+	if _player.health <= 0:
+		return
 	await create_tween().tween_property(_fade, "color:a", 1.0, FADE_TIME).finished
+	if _player.health <= 0:
+		_fade.color.a = 0.0
+		return
 	room += 1
 	for pickup: Pickup in _pickups.get_children():
-		# Nothing useful gets left behind.
+		# Nothing useful gets left behind, and nothing useless comes along.
 		pickup.collect()
+		pickup.queue_free()
 	_player.teleport(Vector2.ZERO)
 	_ball.teleport(Vector2(120, 0))
 	_arena.build_room(room)
@@ -337,7 +386,10 @@ func _on_enemy_hit(enemy: Enemy, impact: Vector2) -> void:
 	_player.kick(heading * (3.0 + 9.0 * strength))
 	_fx.burst(enemy.global_position, heading, impact.length(), enemy.color, 10)
 	_sfx.play_impact(&"thud", lerpf(-12.0, -2.0, strength), lerpf(1.15, 0.8, strength))
-	_freeze(0.03 + 0.07 * strength)
+	var now := Time.get_ticks_msec()
+	if strength >= 0.3 and now >= _next_hit_stop_msec:
+		_next_hit_stop_msec = now + HIT_STOP_GAP_MSEC
+		_freeze(0.02 + 0.05 * strength)
 
 
 func _on_enemy_killed(enemy: Enemy) -> void:
@@ -434,6 +486,7 @@ func _on_clutter_broke(clutter: Clutter) -> void:
 func _explode(at: Vector2, reach := blast_radius) -> void:
 	_player.shake(1.0)
 	_freeze(0.08)
+	_fx.flash(at, reach * 0.6)
 	_fx.ring(at, Color("ffd166"), 20.0, reach, 0.35)
 	_fx.ring(at, Color("ff5c2e"), 10.0, reach * 0.8, 0.45)
 	_fx.burst(at, Vector2.UP, 620.0, Color("ff8c42"), 50, 180.0)
@@ -474,6 +527,12 @@ func _on_player_hurt() -> void:
 
 func _on_player_died() -> void:
 	_message.text = ""
+	var at := _player.global_position
+	_player.shake(1.0)
+	_freeze(MAX_FREEZE)
+	_fx.ring(at, Color("ef476f"), Player.RADIUS, 200.0, 0.5)
+	_fx.burst(at, Vector2.UP, 560.0, Color("7fe3f0"), 26, 180.0)
+	_fx.burst(at, Vector2.UP, 380.0, Color("f4f4f8"), 18, 180.0)
 	await get_tree().create_timer(GAME_OVER_DELAY, true, false, true).timeout
 	_menu.open_game_over(wave, score)
 

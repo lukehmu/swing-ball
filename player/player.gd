@@ -344,7 +344,7 @@ func teleport(at: Vector2) -> void:
 
 
 func zoom_camera(amount: float) -> void:
-	_camera.zoom = Vector2.ONE * amount
+	create_tween().tween_property(_camera, "zoom", Vector2.ONE * amount, 0.4).set_trans(Tween.TRANS_SINE)
 
 
 ## Shoves the camera, which then springs back.

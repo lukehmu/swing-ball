@@ -15,7 +15,7 @@ const TEXTURES: Dictionary[Kind, Texture2D] = {
 	Kind.STAMINA: preload("res://assets/pickup_stamina.png"),
 }
 const RADIUS := 15.0
-const DRAW_SIZE := 46.0
+const DRAW_SIZE := 56.0
 const FADE_TIME := 2.0
 
 @export var lifetime := 9.0
@@ -57,6 +57,7 @@ func _draw() -> void:
 	var size := minf(_age / 0.15, 1.0) * clampf((lifetime - _age) / FADE_TIME, 0.0, 1.0)
 	size *= 1.0 + 0.08 * sin(_age * 6.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * maxf(size, 0.01))
-	draw_circle(Vector2.ZERO, RADIUS + 13.0, Color(color, 0.16))
-	draw_circle(Vector2.ZERO, RADIUS + 7.0, Color(color, 0.22))
+	draw_circle(Vector2.ZERO, RADIUS + 18.0, Color(color, 0.2))
+	draw_circle(Vector2.ZERO, RADIUS + 12.0, Color(color, 0.45))
+	draw_arc(Vector2.ZERO, RADIUS + 12.0, 0.0, TAU, 40, Color.WHITE, 3.0, true)
 	Stamp.draw(self, TEXTURES[kind], DRAW_SIZE * maxf(size, 0.01), 0.0)

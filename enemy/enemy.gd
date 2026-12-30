@@ -83,6 +83,9 @@ func _grip() -> float:
 
 
 func _physics_process(delta: float) -> void:
+	# Freed at the end of the frame, so there can be one more tick after dying.
+	if health <= 0.0:
+		return
 	_stun = maxf(_stun - delta, 0.0)
 	_flash = maxf(_flash - delta, 0.0)
 	_appear = maxf(_appear - delta, 0.0)
@@ -189,6 +192,19 @@ func _draw() -> void:
 	draw_circle(Vector2(4, 6), size * 1.15, Color(0, 0, 0, 0.3))
 	Stamp.draw(self, get_texture(), size * DRAW_SCALE, _facing, tint, last_impact.angle(),
 		Vector2(1.0 - 0.3 * _squash, 1.0 + 0.2 * _squash))
+	if kind == Kind.TASER and _appear <= 0.0:
+		_draw_spark()
+
+
+## A live taser, so that these guards stand out by shape and not only by colour.
+func _draw_spark() -> void:
+	var tip := Vector2.from_angle(_facing) * (radius + 9.0)
+	for i in 4:
+		var point := Vector2.from_angle(_facing + PI / 4.0 + i * PI / 2.0) * 11.0
+		draw_line(tip - point, tip + point, Color("1a1a24"), 7.0, true)
+	for i in 4:
+		var point := Vector2.from_angle(_facing + PI / 4.0 + i * PI / 2.0) * 9.5
+		draw_line(tip - point, tip + point, Color("7df9ff"), 3.5, true)
 
 
 ## A warning line that thickens and brightens as the taser charges.
@@ -196,5 +212,5 @@ func _draw_aim() -> void:
 	var tip := _aim_direction * (radius + 9.0)
 	var charge := 1.0 - _aim / TASER_AIM_TIME
 	var end := _shot_end(global_position + _aim_direction * radius) - global_position
-	draw_line(tip, end, Color("7df9ff", 0.15 + 0.5 * charge), 1.5 + 3.5 * charge, true)
+	draw_line(tip, end, Color("7df9ff", 0.45 + 0.45 * charge), 3.0 + 3.0 * charge, true)
 	draw_circle(tip, 3.0 + 6.0 * charge, Color("7df9ff", 0.5))

@@ -23,8 +23,13 @@ var _spin_action := &""
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if OS.has_feature("mobile"):
+	if is_phone():
 		_activate.call_deferred()
+
+
+## True in a phone's browser as well as in the app.
+static func is_phone() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 
 
 func _exit_tree() -> void:
@@ -47,8 +52,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
-	# Losing focus can swallow the release, which would leave the ball spinning.
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	# Losing focus or pausing can swallow the release, which would leave the ball spinning.
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_PAUSED:
 		_release_stick()
 		_release_spin()
 

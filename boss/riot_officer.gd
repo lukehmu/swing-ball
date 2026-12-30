@@ -19,6 +19,7 @@ const BASH_REACH := 115.0
 func _init() -> void:
 	super()
 	texture = preload("res://assets/boss_riot.png")
+	body_tint = Color(1.45, 1.45, 1.45)
 	speed = 105.0
 	health = 260.0
 	radius = 33.0
@@ -119,4 +120,5 @@ func _draw() -> void:
 		_draw_dizzy()
 	elif _appear == 0.0:
 		# A bright edge along the part that blocks.
-		draw_arc(Vector2.ZERO, radius + 14.0, _facing - SHIELD_ANGLE, _facing + SHIELD_ANGLE, 24, Color("9fd3ff", 0.75), 4.0, true)
+		draw_arc(Vector2.ZERO, radius + 14.0, _facing - SHIELD_ANGLE, _facing + SHIELD_ANGLE, 24, Color("1a1a24"), 11.0, true)
+		draw_arc(Vector2.ZERO, radius + 14.0, _facing - SHIELD_ANGLE, _facing + SHIELD_ANGLE, 24, Color("9fd3ff"), 6.0, true)

@@ -16,6 +16,7 @@ godot_console --headless --path . --export-release "Windows" build/swing_ball.ex
 godot_console --headless --path . --export-release "Android" build/swing_ball.apk
 ```
 
+- `web/build.sh` builds the web version into `build/web`, and `web/build.sh --publish` replaces the live one on the `gh-pages` branch. It is built without threads, because GitHub Pages cannot send the headers that threads need.
 - Run `--import` before anything else in a fresh clone. Skipping it after adding a `class_name` gives "identifier not found" errors.
 - Exports need the 4.8 export templates. The Android one also needs an Android SDK and Java 17, plus the signing key passed in `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` and `_PASSWORD`. Raise `version/code` and `version/name` in `export_presets.cfg` for each release.
 - There is no linter.
@@ -54,6 +55,8 @@ Dragging is deliberate: `_spin_ball()` pulls towards a point ahead of the ball a
 **Drawing** is all in `_draw()`, with no sprite nodes. Use `Stamp.draw()` for textures; it handles facing plus squash along another axis. Art faces right, is lit from the top left, and has transparent padding that each class corrects for with its own draw size.
 
 **Sound** is synthesised in `effects/sfx.gd` when the game starts. There are no audio files.
+
+**The web version** runs inside `web/shell.html`, Godot's default page plus three things: it lets go of held keys when the page loses focus (Godot misses the release and the player keeps walking), leaves browser shortcuts such as Ctrl+R alone, and shows the full screen and install buttons. `WebPage` calls it from the game.
 
 ## Conventions
 

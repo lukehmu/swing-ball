@@ -29,6 +29,18 @@ func _run() -> void:
 	_touch(3, Vector2.ZERO, false)
 	await wait(0.1)
 	check("the pause button opens the menu", main._menu.visible)
+	main._menu.close()
+
+	_touch(0, Vector2(200, 500), true)
+	_touch(1, corner - Vector2(150, 140), true)
+	await wait(0.05)
+	main._pause()
+	await wait(0.05)
+	_touch(0, Vector2.ZERO, false)
+	_touch(1, Vector2.ZERO, false)
+	main._menu.close()
+	await wait(0.1)
+	check("lifting a thumb while paused is noticed", not Input.is_action_pressed("spin_cw") and main._touch._stick == Vector2.ZERO)
 
 
 func _touch(finger: int, at: Vector2, down: bool) -> void:

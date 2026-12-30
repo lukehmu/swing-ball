@@ -10,7 +10,7 @@ msgstr "Wave {wave}"
 
 #. Bottom of the start screen. Keep it to one line.
 msgid "HUD_HELP"
-msgstr "WASD move      Left mouse / Space spin      Right mouse spin back      Esc menu"
+msgstr "WASD move      Left mouse / Space spin      Right mouse spin the other way      Esc menu"
 
 #. Shown large as each wave begins.
 msgid "WAVE_START"
@@ -42,11 +42,11 @@ msgstr "Escape again"
 
 #. Button showing that shake and flashing are at full.
 msgid "MENU_EFFECTS_FULL"
-msgstr "Effects: full"
+msgstr "Shake and flash: full"
 
 #. Button showing that shake and flashing are reduced.
 msgid "MENU_EFFECTS_SOFT"
-msgstr "Effects: soft"
+msgstr "Shake and flash: less"
 
 #. Button showing that sound is on.
 msgid "MENU_SOUND_ON"
@@ -106,8 +106,36 @@ msgstr "The governor"
 
 #. Like HUD_HELP, but for a controller.
 msgid "HUD_HELP_PAD"
-msgstr "Left stick move      Right stick swing the ball      Start menu"
+msgstr "Left stick move      Right stick or LT / RT spin the ball      Start menu"
 
 #. Like START_SPIN, but for a controller.
 msgid "START_SPIN_PAD"
 msgstr "Circle the right stick\nto spin the ball"
+
+#. Shown large when a boss falls. {name} is one of the boss names.
+msgid "BOSS_BEATEN"
+msgstr "{name} beaten!"
+
+#. Button on the web version's start screen.
+msgid "WEB_FULLSCREEN"
+msgstr "Full screen"
+
+#. Button on the web version's start screen: add the game to the home screen or desktop.
+msgid "WEB_INSTALL"
+msgstr "Install"
+
+#. Shown instead of WEB_INSTALL on iPhones and iPads. Use Apple's own wording.
+msgid "WEB_INSTALL_APPLE"
+msgstr "To install: Share, then Add to Home Screen"
+
+#. Shown on the web when a phone is held upright.
+msgid "WEB_TURN"
+msgstr "Turn your phone sideways"
+
+#. Link on the web version's start screen, to the Windows and Android versions.
+msgid "WEB_DOWNLOADS"
+msgstr "Windows and Android"
+
+#. Link on the web version's start screen, to the project on GitHub.
+msgid "WEB_SOURCE"
+msgstr "Source code"
