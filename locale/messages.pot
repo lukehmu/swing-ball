@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Top left during play, above the score.
+msgid "HUD_WAVE"
+msgstr ""
+
+#. Bottom of the start screen. Keep it to one line.
+msgid "HUD_HELP"
+msgstr ""
+
+#. Shown large as each wave begins.
+msgid "WAVE_START"
+msgstr ""
+
+#. Heading of the menu after dying.
+msgid "GAME_OVER"
+msgstr ""
+
+#. Under GAME_OVER.
+msgid "GAME_OVER_RESULT"
+msgstr ""
+
+#. Heading of the pause menu.
+msgid "MENU_PAUSED"
+msgstr ""
+
+#. Button: carry on playing.
+msgid "MENU_RESUME"
+msgstr ""
+
+#. Button in the pause menu: start again from wave 1.
+msgid "MENU_RESTART"
+msgstr ""
+
+#. Button after dying: start again from wave 1.
+msgid "MENU_RETRY"
+msgstr ""
+
+#. Button showing that shake and flashing are at full.
+msgid "MENU_EFFECTS_FULL"
+msgstr ""
+
+#. Button showing that shake and flashing are reduced.
+msgid "MENU_EFFECTS_SOFT"
+msgstr ""
+
+#. Button showing that sound is on.
+msgid "MENU_SOUND_ON"
+msgstr ""
+
+#. Button showing that sound is off.
+msgid "MENU_SOUND_OFF"
+msgstr ""
+
+#. Button showing that the game fills the screen.
+msgid "MENU_SCREEN_FULL"
+msgstr ""
+
+#. Button showing that the game is in a window.
+msgid "MENU_SCREEN_WINDOW"
+msgstr ""
+
+#. Button: close the game.
+msgid "MENU_QUIT"
+msgstr ""
+
+#. The game's name, in chalk on the start screen floor.
+msgid "TITLE"
+msgstr ""
+
+#. Start screen, chalk on the floor. Two short lines.
+msgid "START_SPIN"
+msgstr ""
+
+#. Like START_SPIN, but on a touchscreen.
+msgid "START_SPIN_TOUCH"
+msgstr ""
+
+#. Start screen, below START_SPIN. Two short lines.
+msgid "START_LAUNCH"
+msgstr ""
+
+#. Start screen, under the alarm bell. Two short lines.
+msgid "START_ALARM"
+msgstr ""
+
+#. Shown large on reaching a new room. Two short lines.
+msgid "ROOM_START"
+msgstr ""
+
+#. Boss name, shown large on arrival and above the health bar.
+msgid "BOSS_RIVAL"
+msgstr ""
+
+#. Boss name, shown large on arrival and above the health bar.
+msgid "BOSS_CHEF"
+msgstr ""
+
+#. Boss name, shown large on arrival and above the health bar.
+msgid "BOSS_GOVERNOR"
+msgstr ""
+
+#. Like HUD_HELP, but for a controller.
+msgid "HUD_HELP_PAD"
+msgstr ""
+
+#. Like START_SPIN, but for a controller.
+msgid "START_SPIN_PAD"
+msgstr ""

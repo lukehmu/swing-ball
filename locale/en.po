@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Top left during play, above the score.
+msgid "HUD_WAVE"
+msgstr "Wave {wave}"
+
+#. Bottom of the start screen. Keep it to one line.
+msgid "HUD_HELP"
+msgstr "WASD move      Left mouse / Space spin      Right mouse spin back      Esc menu"
+
+#. Shown large as each wave begins.
+msgid "WAVE_START"
+msgstr "Wave {wave}"
+
+#. Heading of the menu after dying.
+msgid "GAME_OVER"
+msgstr "Back to your cell!"
+
+#. Under GAME_OVER.
+msgid "GAME_OVER_RESULT"
+msgstr "Wave {wave}     Score {score}"
+
+#. Heading of the pause menu.
+msgid "MENU_PAUSED"
+msgstr "Paused"
+
+#. Button: carry on playing.
+msgid "MENU_RESUME"
+msgstr "Resume"
+
+#. Button in the pause menu: start again from wave 1.
+msgid "MENU_RESTART"
+msgstr "Restart"
+
+#. Button after dying: start again from wave 1.
+msgid "MENU_RETRY"
+msgstr "Escape again"
+
+#. Button showing that shake and flashing are at full.
+msgid "MENU_EFFECTS_FULL"
+msgstr "Effects: full"
+
+#. Button showing that shake and flashing are reduced.
+msgid "MENU_EFFECTS_SOFT"
+msgstr "Effects: soft"
+
+#. Button showing that sound is on.
+msgid "MENU_SOUND_ON"
+msgstr "Sound: on"
+
+#. Button showing that sound is off.
+msgid "MENU_SOUND_OFF"
+msgstr "Sound: off"
+
+#. Button showing that the game fills the screen.
+msgid "MENU_SCREEN_FULL"
+msgstr "Screen: full"
+
+#. Button showing that the game is in a window.
+msgid "MENU_SCREEN_WINDOW"
+msgstr "Screen: window"
+
+#. Button: close the game.
+msgid "MENU_QUIT"
+msgstr "Quit"
+
+#. The game's name, in chalk on the start screen floor.
+msgid "TITLE"
+msgstr "SWING BALL"
+
+#. Start screen, chalk on the floor. Two short lines.
+msgid "START_SPIN"
+msgstr "Hold left mouse\nto spin the ball"
+
+#. Like START_SPIN, but on a touchscreen.
+msgid "START_SPIN_TOUCH"
+msgstr "Hold the right side\nto spin the ball"
+
+#. Start screen, below START_SPIN. Two short lines.
+msgid "START_LAUNCH"
+msgstr "Let go at speed\nand it drags you along"
+
+#. Start screen, under the alarm bell. Two short lines.
+msgid "START_ALARM"
+msgstr "Smash the alarm\nto start"
+
+#. Shown large on reaching a new room. Two short lines.
+msgid "ROOM_START"
+msgstr "Cell block {room}\nWave {wave}"
+
+#. Boss name, shown large on arrival and above the health bar.
+msgid "BOSS_RIVAL"
+msgstr "Rival prisoner"
+
+#. Boss name, shown large on arrival and above the health bar.
+msgid "BOSS_CHEF"
+msgstr "Angry chef"
+
+#. Boss name, shown large on arrival and above the health bar.
+msgid "BOSS_GOVERNOR"
+msgstr "The governor"
+
+#. Like HUD_HELP, but for a controller.
+msgid "HUD_HELP_PAD"
+msgstr "Left stick move      Right stick swing the ball      Start menu"
+
+#. Like START_SPIN, but for a controller.
+msgid "START_SPIN_PAD"
+msgstr "Circle the right stick\nto spin the ball"
