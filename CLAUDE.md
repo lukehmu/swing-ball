@@ -18,29 +18,20 @@ godot_console --headless --path . --export-release "Android" build/swing_ball.ap
 
 - Run `--import` before anything else in a fresh clone. Skipping it after adding a `class_name` gives "identifier not found" errors.
 - Exports need the 4.8 export templates. The Android one also needs an Android SDK and Java 17, plus the signing key passed in `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` and `_PASSWORD`. Raise `version/code` and `version/name` in `export_presets.cfg` for each release.
-- There is no linter or test suite in the repo.
+- There is no linter.
 
-### Checking behaviour with a script
-
-Run a throwaway `SceneTree` script against the real game:
+### Tests
 
 ```
-godot_console --headless --fixed-fps 120 --path . --script path/to/check.gd -- args
+tests/run.sh                 # all of them at once, in under a minute (use Git Bash on Windows)
+tests/run.sh chain bosses    # only tests/chain_test.gd and tests/bosses_test.gd
+godot_console --headless --path . --script res://tests/chain_test.gd    # one, with its full output
 ```
 
-```gdscript
-extends SceneTree
+Each test plays the real game. It extends `tests/game_test.gd`, which starts wave 1 in the plain four-pillar room and has helpers such as `check()`, `wait_until()`, `place()` and `add_enemy()`. A new `tests/<name>_test.gd` is picked up by itself. Tests are left out of exported builds.
 
-func _initialize() -> void:
-	var main := load("res://main/main.gd")
-	main.skip_title = true  # start at wave 1, not the start screen
-	main.fixed_room = true  # the plain four-pillar room, no random layouts
-	change_scene_to_file("res://main/main.tscn")
-	physics_frame.connect(_step)  # current_scene is null for the first few frames
-```
-
-- Headless runs go faster than real time, but hit stop (`_freeze`) and anything else using `Time.get_ticks_msec()` does not. For anything after a hit, explosion or broken pillar, use `--windowed --audio-driver Dummy` instead, or timings and distances come out wrong.
-- Drawing bugs do not show up in state checks. Save `root.get_texture().get_image()` from a windowed run and look at it.
+- Do not speed tests up with `--fixed-fps`. Hit stop (`_freeze`) runs on the clock, so timings and distances after a hit, explosion or broken pillar come out wrong.
+- Tests cannot see drawing bugs. For those, run a script without `--headless`, save `root.get_texture().get_image()` and look at it.
 
 ## Architecture
 

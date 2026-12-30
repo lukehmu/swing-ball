@@ -52,6 +52,10 @@ godot --headless --path . --export-release "Windows" build/swing_ball.exe
 
 There is an "Android" preset too. It needs an Android SDK, Java 17 and a signing key.
 
+## Test it
+
+`tests/run.sh` plays through the main parts of the game in under a minute. On Windows, run it in Git Bash.
+
 ## Translating
 
 All text is in `locale`. Copy `messages.pot` to a new `.po` file, translate it, and add it under Project Settings > Localization.
